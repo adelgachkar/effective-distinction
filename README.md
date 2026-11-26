@@ -64,4 +64,6 @@ python -m pytest -q
 
 Tests cover gauge-invariance identities, wrap behavior, selected quiescent state, symmetry-breaking (zero-mismatch quiescence), oriented flux updates/conservation, input validation, and simple-cycle enumeration. Assertion tolerances are test-local (typically 1e-12), not a global model epsilon. Passing these tests demonstrates only the tested software properties; it does not prove physical claims, semantic foundations, or untested propositions. Falsification protocols and physical observables remain proposed unless expressly implemented and tested.
 
-No license file is included in this archive.
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
