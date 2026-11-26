@@ -21,6 +21,8 @@ class RelationalGraph:
 
     def add_edge(self, u: Node, v: Node) -> None:
         """Add an undirected edge; repeated additions are harmless."""
+        if u == v:
+            raise ValueError("Self-loops are not allowed.")
         self.add_node(u)
         self.add_node(v)
         if v not in self.adjacency[u]:

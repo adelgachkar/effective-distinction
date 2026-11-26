@@ -1,152 +1,23 @@
 # Empirical Falsification and Model Testing
 
-## 1. Purpose
+## Epistemic Scope
 
-The purpose of this document is to prevent the ED framework from becoming a
- purely narrative construction. Every proposed mechanism must produce a
- measurable computational consequence or a possible observational distinction.
+The philosophical concept of a semantic null (an unmarked or pre-operational ground) is retained as philosophical framing only. It is an ontological reference to the horizon of meaning, whose proof is unavailable because proof, logic, and thought already presuppose meaning. Semantic null therefore has no operational definition here and is distinct from every computational null model. Constraint/law interpretations are conceptual hypotheses, not computational results.
 
-## 2. Null Model
+Tests can falsify or fail operational distinctions, not the ontological ground of meaning. The codebase does not compute, simulate, or prove that ground.
 
-The first comparison must be made against a null model.
+## Operational Baseline Requirement
 
-A suitable null model may contain:
+A computational comparison must specify, before interpretation: (1) a concrete baseline state/configuration; (2) graph, node set, adjacency and boundary treatment; (3) parameters and update rule; (4) measured observable and its numerical definition; and (5) comparison criterion. A possible baseline is the same graph and parameters with zero connection and a gauge-equivalent reference state, but this is a proposal, not an implemented universal null. The baseline must be computable from the stated variables; it is not defined by permanent conservation or maximal symmetry.
 
-- the same graph topology;
-- the same number of nodes;
-- the same boundary conditions;
-- the same numerical precision;
-- no nontrivial connection field;
-- or a gauge-equivalent configuration with identical observables.
+A computational null model is therefore a declared model configuration used for comparison, while semantic null is strictly philosophical framing. They must not be conflated.
 
-The null model must be specified before interpreting a result.
+## Existing Computational Checks
 
-## 3. Testable Computational Questions
+The current test suite checks wrap boundaries/periodicity, gauge invariance of link mismatch and cycle holonomy, zero flux for a compatible state, oriented endpoint update and conservation on closed internal edges, selected validation failures, and unique simple-cycle enumeration. Tolerances such as 1e-12 are local to individual assertions or implementation checks; they are not a global model epsilon and do not establish absence of all contradiction.
 
-The initial tests should answer:
+## Proposed Protocols and Observables
 
-1. Does the implementation preserve gauge invariance?
-2. Does an antisymmetric edge current conserve the total node quantity?
-3. Does a perfectly compatible configuration remain stationary under the selected
-   update rule?
-4. Does a nonzero loop mismatch produce a reproducible response when, and only
-   when, a dynamical law couples to it?
-5. Does the response survive changes in numerical resolution?
-6. Is the response distinguishable from a boundary artifact or numerical error?
+Falsification protocols and observables below are proposals unless an explicit test implements them. Candidate measurements include link mismatch, holonomy, density variance, relaxation time, response amplitude, and coupling dependence. A protocol may perturb a declared baseline, apply a fixed update, and compare a predeclared observable. Numerical outcomes can challenge an operational model distinction, but they do not constitute physical falsification, empirical confirmation, or a test of the ontological horizon of meaning.
 
-## 4. Candidate Observables
-
-Possible observables include:
-
-- maximum absolute link mismatch;
-- loop holonomy;
-- relaxation time;
-- total density;
-- density variance;
-- loop-order parameter;
-- graph spectral quantities;
-- response amplitude after a controlled perturbation;
-- dependence on coupling strength.
-
-Each observable must have a precise mathematical definition.
-
-## 5. Symmetry-Breaking Protocol
-
-A basic protocol is:
-
-1. construct a graph with a symmetric reference state;
-2. apply a controlled perturbation;
-3. evolve the system using a fixed update rule;
-4. measure the response;
-5. repeat with the perturbation removed;
-6. compare the result with the null model.
-
-The phrase "symmetry breaking" should not be used unless the symmetry group and
-the broken transformation are explicitly defined.
-
-## 6. Conservation Protocol
-
-If \(\rho_i\) is interpreted as a conserved node quantity, define an
-antisymmetric current:
-
-\[
-I_{ij}=-I_{ji}.
-\]
-
-For the continuity equation
-
-\[
-\frac{d\rho_i}{dt}
-+
-\sum_j I_{ij}
-=0,
-\]
-
-the total quantity satisfies:
-
-\[
-\frac{d}{dt}\sum_i\rho_i=0,
-\]
-
-provided that the sum includes all internal links and boundary fluxes are either
-absent or explicitly accounted for.
-
-A numerical implementation must test the conservation error:
-
-\[
-\epsilon_{\mathrm{cons}}=
-\left|
-\sum_i \rho_i(t)-
-\sum_i \rho_i(0)
-\right|.
-\]
-
-## 7. Falsification Conditions
-
-A particular ED implementation should be considered unsuccessful if:
-
-- gauge-equivalent states produce different gauge-invariant observables;
-- conservation fails when antisymmetric internal currents are used;
-- the supposedly stationary reference state evolves without a declared
-  instability;
-- results depend primarily on time step or floating-point precision;
-- the effect disappears when boundary artifacts are removed;
-- no observable distinguishes the proposed mechanism from the null model.
-
-## 8. Relation to Physical Observation
-
-A computational effect is not automatically an empirical prediction.
-
-To become physically testable, the model must specify:
-
-- the physical system to which it applies;
-- the mapping from model variables to measured quantities;
-- the parameter values;
-- the predicted magnitude;
-- the uncertainty range;
-- and an observation that could contradict the prediction.
-
-Until then, ED remains a phenomenological computational framework.
-
-## 9. Reporting Standard
-
-Every experiment or simulation report should include:
-
-- the exact configuration;
-- graph topology;
-- initial conditions;
-- parameters;
-- integration method;
-- time step;
-- stopping criterion;
-- random seed, if applicable;
-- observables;
-- baseline comparison;
-- numerical error estimates;
-- and the limitations of the interpretation.
-
-## 10. Scientific Status
-
-The goal of falsification is not to defend the ED framework. The goal is to
-determine which parts, if any, produce robust and useful behavior under
-controlled tests.
+A physical test would additionally require a target system, mapping from variables to measured quantities, parameter values, predicted magnitude and uncertainty, and an observation capable of contradicting the prediction. No physical falsification or empirical confirmation is claimed here.

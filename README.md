@@ -1,69 +1,67 @@
 # Effective Distinction (ED)
 
-[![Status: Conceptual framework](https://img.shields.io/badge/status-conceptual%20framework-blue.svg)](#epistemic-scope)
-[![Python: 3.10+](https://img.shields.io/badge/python-3.10%2B-brightgreen.svg)](#installation-and-tests)
+A Python computational scaffold for constrained phase differences on relational graphs. Version **0.1.1** (from `src/__init__.py`).
 
-A small, testable computational scaffold for studying constrained phase differences on relational graphs.
+## Epistemic Scope
 
-## Project Purpose & Stance
+The foundational stance is: **Everything in the existential realm becomes meaningful with meaning, even thought itself** (هر چیزی در حیطه وجودی با معنا، معنادار می‌شود، حتی فکر). Meaning is therefore upstream of proof. Proving meaning is impossible in the external sense because proof, logic, and thought already presuppose meaning as their condition of possibility; an attempted external proof is logically circular or leads to an infinite regress. This is an ontological framing, not a computational theorem.
 
-- The project treats its mathematics as a map or representation of targeted regularities, not as nature or reality itself.
-- The pressure-temperature relationship is an illustrative analogy only; it is not a derivation or evidence for the model.
-- Transitions are represented as constraint formation or alignment; interpreting that representation physically remains a conceptual hypothesis requiring independent, falsifiable evidence.
+The project keeps two tiers distinct:
 
-## Epistemic scope
+1. **Ontological Horizon:** Meaning is the unprovable condition of possibility and condition of intelligibility for proof, logic, thought, and any meaningful claim. The codebase neither computes, simulates, nor proves this foundational meaning.
+2. **Operational Scope:** The codebase and tests strictly evaluate formal relational constraints, link invariants, loop holonomies, and node-density dynamics. They do not claim to compute, simulate, or prove foundational meaning, physical reality, or the ontological ground of meaning. Interpretations of constraint as the source of law and physical transitions as constraint alignment remain conceptual hypotheses.
 
-Effective Distinction is a **phenomenological hypothesis**, not an established physical theory. The implementation makes mathematical definitions explicit and tests their properties; passing tests do not establish that the model describes nature. Nonzero holonomy is a measure of relational mismatch, not by itself evidence of a physical force or evolution. Any physical interpretation requires independent, falsifiable evidence.
+## Model Convention
 
-## Minimal model
+For oriented edge (i,j), Theta_ij=wrap(phi_j-phi_i-A_ij), with wrap range exactly [-pi,pi). Connection reversal follows A_ji=-A_ij; if both orientations are supplied they must be antisymmetric.
 
-Let an oriented edge connect nodes \(i\) and \(j\), with node phases \(\phi_i\) and antisymmetric connection \(A_{ij}=-A_{ji}\). The wrapped link mismatch is
+The implemented current is I_ij=-K_ij sin(Theta_ij). Each undirected edge current is stored once in a chosen orientation. The update is rho_i' = rho_i-dt*I_ij at its source and rho_j'=rho_j+dt*I_ij at its target. Conservation requires symmetric loop-free adjacency, internal flux edges, and no unaccounted boundary flux. Explicit Euler does not ensure density positivity.
 
-\[
-\Theta_{ij}=\operatorname{wrap}(\phi_j-\phi_i-A_{ij}).
-\]
-
-Under \(\phi_i\mapsto\phi_i+\lambda_i\) and \(A_{ij}\mapsto A_{ij}+\lambda_j-\lambda_i\), this quantity is gauge invariant. For a directed cycle \(C\), the holonomy is \(\Phi_C=\operatorname{wrap}(\sum_{(i,j)\in C}\Theta_{ij})\). The example coupling flux is \(I_{ij}=-K_{ij}\sin\Theta_{ij}\); density updates use the discrete continuity rule \(ho_i(t+\Delta t)=ho_i(t)-\Delta t\sum_j I_{ij}\), with each edge current interpreted consistently at both endpoints.
-
-## Project layout
+## Layout
 
 ```text
 effective-distinction/
-├── README.md
-├── docs/
-│   ├── 01_axioms.md
-│   ├── 02_holonomy_curvature.md
-│   ├── 03_empirical_falsification.md
-│   ├── effective_distinction_foundations.pdf
-│   └── sdf_nonlinear_test_report.pdf
-├── src/
-│   ├── __init__.py
-│   ├── analysis.py
-│   ├── dynamics.py
-│   ├── graph.py
-│   └── invariants.py
-└── tests/
-    ├── test_conservation.py
-    ├── test_invariance.py
-    └── test_symmetry_breaking.py
+|-- README.md
+|-- pyproject.toml
+|-- requirements-dev.txt
+|-- docs/
+|   |-- 01_axioms.md
+|   |-- 02_holonomy_curvature.md
+|   |-- 03_empirical_falsification.md
+|   |-- effective_distinction_foundations.pdf
+|   `-- sdf_nonlinear_test_report.pdf
+|-- src/
+|   |-- __init__.py
+|   |-- analysis.py
+|   |-- dynamics.py
+|   |-- graph.py
+|   `-- invariants.py
+`-- tests/
+    |-- test_conservation.py
+    |-- test_invariance.py
+    |-- test_quiescent_state.py
+    |-- test_robustness.py
+    `-- test_symmetry_breaking.py
 ```
 
-## Installation and tests
+## Install and Test
 
-Requires Python 3.10 or newer. From this directory, install pytest and run:
+Runtime code has no third-party dependencies. The development-only dependency is pytest (pinned to ``pytest>=8.0.0`` in ``requirements-dev.txt``). The package metadata and Python requirement (``>=3.12``) are declared in ``pyproject.toml``.
 
-```bash
-python -m pip install pytest
+POSIX shell:
+
+```sh
+python -m pip install -r requirements-dev.txt
 python -m pytest -q
 ```
 
-The package is imported as `src` when running tests from the project root. No runtime third-party dependencies are required.
+Windows PowerShell:
 
-## API overview
+```powershell
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+```
 
-- `src.invariants`: angle wrapping, link mismatch, gauge transformations, and cycle holonomy.
-- `src.graph.RelationalGraph`: undirected topology and enumeration of simple cycles.
-- `src.dynamics`: oriented edge fluxes and density updates.
-- `src.analysis`: cycle holonomies, an RMS holonomy statistic, and strain energy.
+Tests cover gauge-invariance identities, wrap behavior, selected quiescent state, symmetry-breaking (zero-mismatch quiescence), oriented flux updates/conservation, input validation, and simple-cycle enumeration. Assertion tolerances are test-local (typically 1e-12), not a global model epsilon. Passing these tests demonstrates only the tested software properties; it does not prove physical claims, semantic foundations, or untested propositions. Falsification protocols and physical observables remain proposed unless expressly implemented and tested.
 
-See `docs/` for the model notes and accompanying reports. The reports are reference material, not independent validation of the implementation.
+No license file is included in this archive.

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "effective-distinction"
+version = "0.1.1"
+description = "Computational scaffold for constrained phase differences on relational graphs."
+readme = "README.md"
+requires-python = ">=3.12"
+keywords = ["holonomy", "gauge-invariance", "relational-graphs", "discrete-dynamics"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+
+[tool.setuptools]
+packages = ["src"]
+package-dir = {src = "src"}
